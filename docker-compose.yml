@@ -1,0 +1,14 @@
+services:
+  talentlens:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    volumes:
+      - talentlens_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  talentlens_data:

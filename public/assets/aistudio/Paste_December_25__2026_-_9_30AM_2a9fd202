@@ -1,0 +1,1153 @@
+# MASTER DEVELOPMENT PROMPT — TALENTLENS AI
+## AI-Powered Resume Screening & Talent Intelligence Platform
+
+### 1. PROJECT OBJECTIVE
+
+Build a complete, production-oriented, AI-powered Resume Screening and Talent Intelligence web application.
+
+The platform must allow recruiters to submit one job description and upload up to **1,500 candidate resumes in a single screening batch**.
+
+The system must automatically:
+
+- Extract candidate information from resumes.
+- Identify skills, education, certifications, projects and work experience.
+- Understand the requirements of the job description.
+- Compare candidates using NLP and Machine Learning.
+- Calculate transparent candidate relevance scores.
+- Rank candidates according to job-specific requirements.
+- Identify matching and missing skills.
+- Explain why each candidate received their score.
+- Help recruiters shortlist candidates for further human evaluation.
+
+Do not create a basic resume keyword-matching website.
+
+Build an intelligent, explainable, scalable recruitment platform with a unique identity, excellent user experience and an efficient backend.
+
+The product name should be:
+
+**TALENTLENS AI**
+
+Tagline: "Look Beyond Keywords. Discover Real Potential."
+
+---
+
+### 2. CORE PRODUCT PHILOSOPHY
+
+Existing resume-screening tools can frustrate recruiters through:
+
+- Overdependence on exact keyword matching.
+- Unclear or unexplained matching percentages.
+- Missing relevant candidates because of different terminology.
+- Difficulty processing large batches.
+- Poor handling of different document formats.
+- Complicated dashboards.
+- Lack of transparency.
+- Inadequate candidate comparisons.
+- Unclear extraction errors.
+- Lack of recruiter control over AI recommendations.
+
+Design TalentLens AI to address these problems.
+
+The platform must prioritize:
+
+1. Accuracy and relevance.
+2. Explainability.
+3. Processing speed.
+4. Recruiter control.
+5. Simplicity.
+6. Scalability.
+7. Privacy and fairness.
+
+Never automatically reject a candidate based only on an AI score.
+
+---
+
+### 3. USER INTERFACE AND DESIGN REQUIREMENTS
+
+Create a visually distinctive interface combining:
+
+- Latest SaaS dashboard UI/UX.
+- Classic enterprise recruitment software.
+- Minimalist design.
+- Professional typography.
+- Subtle animations.
+- Clean tables.
+- Information-rich but uncluttered layouts.
+
+Avoid copying the appearance of existing recruitment websites.
+
+#### Design direction
+
+Use a combination of:
+
+- Deep navy and slate for the professional enterprise identity.
+- White and soft grey backgrounds.
+- Electric blue or violet as the primary accent.
+- Subtle green for positive indicators.
+- Amber for warnings.
+- Red only for errors.
+
+Use light mode as the default and provide dark mode.
+
+Use Lucide icons.
+
+Use consistent spacing, typography, borders, shadows and rounded corners.
+
+Animations should be subtle and must not affect performance.
+
+Avoid excessive gradients, oversized cards, unnecessary animations and decorative graphics.
+
+The website must be responsive on desktop, tablet and mobile.
+
+---
+
+### 4. WEBSITE STRUCTURE
+
+Build the following pages and functional modules.
+
+#### A. Landing Page
+
+Create an attractive professional landing page.
+
+Include:
+
+- TalentLens AI branding.
+- Short product description.
+- How it works.
+- Key features.
+- Technology highlights.
+- Security and privacy information.
+- Get Started button.
+- Login and registration options.
+
+Keep the landing page clean and conversion-focused.
+
+#### B. Recruiter Dashboard
+
+Create a classic enterprise dashboard with:
+
+- Total screening sessions.
+- Total resumes processed.
+- Total candidates shortlisted.
+- Average processing time.
+- Recent screening activities.
+- Saved job descriptions.
+- Recent candidate rankings.
+- Processing activity chart.
+- Quick Start Screening button.
+
+Display real database values rather than hardcoded statistics.
+
+#### C. Create Job / Job Description Page
+
+Allow recruiters to:
+
+- Enter a job title.
+- Enter company name.
+- Paste the complete job description.
+- Select job category.
+- Enter minimum experience.
+- Select required education.
+- Define mandatory skills.
+- Define preferred skills.
+- Define optional certifications.
+- Set experience importance.
+- Configure skill importance.
+- Save the job description.
+
+Automatically analyze the job description using NLP.
+
+Extract:
+
+- Required skills.
+- Preferred skills.
+- Education requirements.
+- Experience requirements.
+- Certifications.
+- Responsibilities.
+- Technical competencies.
+- Soft skills.
+
+Allow recruiters to edit the extracted requirements before starting screening.
+
+Clearly distinguish mandatory requirements from preferred qualifications.
+
+#### D. Bulk Resume Upload Page
+
+This is one of the most important modules.
+
+Build an advanced drag-and-drop upload interface.
+
+Requirements:
+
+- Support PDF and DOCX.
+- Maximum 1,500 resumes per screening session.
+- Multiple file selection.
+- Drag-and-drop upload.
+- Upload progress.
+- Individual file status.
+- Duplicate detection.
+- File validation.
+- Invalid file warnings.
+- Resume count indicator.
+- Cancel upload.
+- Retry failed uploads.
+- Remove selected files.
+- Resume processing after temporary network failures where supported.
+
+Display:
+
+Total selected: 1,500 / 1,500
+
+Do not upload all files as one oversized request.
+
+Use chunked or multipart uploads, bounded concurrency and backend batch registration.
+
+Do not load all resume file contents into frontend memory simultaneously.
+
+#### E. Processing Center
+
+Create a real-time processing interface.
+
+Show:
+
+- Total uploaded.
+- Waiting in queue.
+- Currently processing.
+- Successfully processed.
+- Failed.
+- Duplicate files.
+- Remaining files.
+- Overall progress percentage.
+- Estimated completion time when enough timing data exists.
+
+Allow recruiters to navigate away and return without losing processing status.
+
+Use asynchronous processing and polling or WebSocket updates.
+
+Display useful error messages.
+
+Do not use fake progress indicators.
+
+#### F. Candidate Ranking Dashboard
+
+This is the primary results page.
+
+Display candidates in a sortable, filterable table.
+
+Columns:
+
+- Rank.
+- Candidate name.
+- Matching score.
+- Skill match.
+- Experience match.
+- Education match.
+- Relevant projects.
+- Missing mandatory skills.
+- Processing status.
+- Review status.
+
+Provide filters for:
+
+- Matching score.
+- Experience.
+- Education.
+- Specific skills.
+- Certifications.
+- Processing status.
+- Shortlisted candidates.
+- Candidates requiring manual review.
+
+Provide:
+
+- Search.
+- Sort ascending/descending.
+- Pagination.
+- Column customization.
+- Export CSV.
+- Export Excel.
+
+Use server-side pagination.
+
+Never render 1,500 detailed candidate cards simultaneously.
+
+#### G. Candidate Intelligence Profile
+
+When a recruiter opens a candidate, display a detailed profile.
+
+Sections:
+
+1. Candidate overview.
+2. Extracted skills.
+3. Education.
+4. Professional experience.
+5. Certifications.
+6. Projects.
+7. Relevant achievements.
+8. Job requirement comparison.
+9. Matching score explanation.
+10. Missing skills.
+11. Resume extraction confidence.
+12. Supporting evidence.
+
+Implement a feature called **Evidence Mapping**.
+
+For each matched skill, show:
+
+- Skill name.
+- Matching category.
+- Evidence extracted from the resume.
+- Resume section or page reference.
+- Confidence of extraction.
+
+Clearly distinguish between skills explicitly stated and skills inferred from context.
+
+Never fabricate candidate qualifications.
+
+#### H. Candidate Comparison
+
+Allow recruiters to select up to five candidates and compare them side by side.
+
+Compare:
+
+- Skills.
+- Experience.
+- Education.
+- Certifications.
+- Projects.
+- Mandatory requirements.
+- Preferred requirements.
+- Overall relevance.
+- Strengths.
+- Gaps.
+
+Provide an easy-to-understand comparison layout.
+
+#### I. Shortlisting and Recruiter Feedback
+
+Provide:
+
+- Shortlist candidate.
+- Mark for further review.
+- Add recruiter notes.
+- Mark as reviewed.
+- Save candidate.
+- Change screening status.
+
+Allow recruiters to give feedback on AI recommendations.
+
+Store feedback for future model evaluation, but do not automatically retrain production models using unreviewed feedback.
+
+#### J. Reports and Analytics
+
+Generate:
+
+- Screening summary.
+- Candidate ranking report.
+- Skill distribution.
+- Experience distribution.
+- Education distribution.
+- Candidate comparison.
+- Shortlist report.
+- Missing skills analysis.
+
+Allow PDF, CSV and Excel exports.
+
+---
+
+### 5. MACHINE LEARNING AND NLP IMPLEMENTATION
+
+Use Python and Scikit-learn as the primary ML framework.
+
+The system must implement the following ML concepts appropriately.
+
+#### 5.1 Text preprocessing
+
+Implement:
+
+- Text extraction.
+- Unicode normalization.
+- Lowercasing where appropriate.
+- Tokenization.
+- Stop-word removal where appropriate.
+- Lemmatization.
+- Whitespace normalization.
+- Duplicate text detection.
+- Text cleaning.
+
+Preserve technical terms, abbreviations, programming languages, version numbers and certifications.
+
+Do not remove important terms such as C++, C#, .NET, Node.js, AWS or SQL.
+
+#### 5.2 TF-IDF Vectorization
+
+Use TfidfVectorizer to convert job descriptions and resumes into numerical feature vectors.
+
+Support:
+
+- Unigrams.
+- Bigrams.
+- Configurable n-gram ranges.
+- Vocabulary limits.
+- Sparse matrix representation.
+
+Avoid unnecessarily dense matrices.
+
+Build a shared vectorization strategy for each screening job.
+
+#### 5.3 Cosine Similarity
+
+Calculate similarity between the job description and each candidate's resume.
+
+Use cosine similarity:
+
+Similarity(A,B) = (A · B) / (||A|| × ||B||)
+
+Use this as one component of the relevance score, not the only scoring method.
+
+#### 5.4 Skill extraction and semantic matching
+
+Build a structured skills dictionary.
+
+Include:
+
+- Programming languages.
+- Frameworks.
+- Databases.
+- Cloud technologies.
+- Development tools.
+- Testing tools.
+- Cybersecurity skills.
+- Data science skills.
+- Soft skills.
+
+Support synonyms and equivalent terminology.
+
+Example:
+
+JavaScript → JS
+
+PostgreSQL → Postgres
+
+Machine Learning → ML
+
+Amazon Web Services → AWS
+
+Do not assume that every similar term is interchangeable.
+
+For advanced semantic matching, optionally integrate a sentence-transformer model.
+
+Use semantic matching to identify relevant concepts even when exact words differ.
+
+Always provide evidence for inferred matches.
+
+#### 5.5 Structured candidate feature engineering
+
+Extract numerical and categorical features:
+
+- Mandatory skill coverage.
+- Preferred skill coverage.
+- Semantic similarity.
+- Experience relevance.
+- Education relevance.
+- Certification relevance.
+- Project relevance.
+- Resume extraction confidence.
+
+Create a structured candidate feature vector.
+
+Do not include protected or sensitive personal characteristics as ranking features.
+
+#### 5.6 ML algorithms from the supplied Machine Learning PDF
+
+Implement and evaluate the following algorithms according to their suitability.
+
+**A. Logistic Regression**
+
+Use labeled candidate-job relevance examples to predict relevance probabilities.
+
+Display the probability only when the model is trained and calibrated appropriately.
+
+**B. Decision Tree Classifier**
+
+Use it to classify candidate relevance and provide interpretable decision paths.
+
+**C. Random Forest Classifier**
+
+Use multiple decision trees to improve robustness.
+
+Display feature importance as supporting information, not proof of fairness or causation.
+
+**D. Support Vector Machine**
+
+Use SVM for candidate relevance classification when suitable labeled training data is available.
+
+**E. K-Nearest Neighbors**
+
+Find similar candidate profiles using appropriately scaled feature vectors.
+
+Use this as a candidate discovery feature, not the primary ranking mechanism for 1,500 resumes.
+
+**F. K-Means Clustering**
+
+Group candidates into skill-based clusters such as:
+
+- Backend Development.
+- Frontend Development.
+- Data Science.
+- Machine Learning.
+- Cloud Computing.
+- Cybersecurity.
+
+Determine a suitable cluster count and allow recruiters to explore groups.
+
+Do not treat clusters as candidate quality rankings.
+
+**G. Principal Component Analysis**
+
+Use PCA for exploratory analysis and dimensionality reduction of suitable numerical features.
+
+Do not blindly apply PCA to sparse TF-IDF vectors in the production matching pipeline.
+
+**H. Linear Regression**
+
+Treat this as an optional experimental model for predicting continuous relevance targets using suitable labeled examples.
+
+Do not use it as the primary candidate classification model.
+
+**I. Ensemble Learning**
+
+Experiment with combining appropriately trained classification models.
+
+Use a validated approach such as soft voting when model probabilities are available and comparable.
+
+Do not combine arbitrary similarity scores and uncalibrated model probabilities without validation.
+
+#### ML training requirements
+
+Follow this workflow:
+
+1. Collect labeled training data.
+2. Explore the dataset.
+3. Handle missing values.
+4. Perform preprocessing.
+5. Engineer meaningful features.
+6. Split data into training, validation and test sets.
+7. Apply feature scaling where required.
+8. Train appropriate models.
+9. Tune hyperparameters.
+10. Evaluate models.
+11. Compare algorithms.
+12. Save the selected model.
+13. Deploy the model.
+14. Monitor performance.
+
+Prevent data leakage by fitting preprocessing and feature transformations only on training data.
+
+If labeled data is unavailable, run an explainable, rule-based and NLP-based baseline.
+
+Do not pretend that an untrained model is a trained AI model.
+
+---
+
+### 6. MATCHING SCORE ENGINE
+
+Create a transparent and configurable matching score.
+
+Start with this baseline formula:
+
+Overall Match Score =
+
+- Mandatory Skills Coverage: 35%
+- Preferred Skills Coverage: 15%
+- Semantic Similarity: 20%
+- Relevant Experience: 15%
+- Education Relevance: 5%
+- Projects and Certifications: 10%
+
+Total = 100%
+
+These weights must be configurable by the recruiter.
+
+Mandatory requirements must be displayed separately from the overall score.
+
+If a mandatory requirement is missing, display a clear warning instead of silently hiding it inside a high overall score.
+
+Provide:
+
+- Overall score.
+- Individual component scores.
+- Matched requirements.
+- Missing requirements.
+- Inferred matches.
+- Supporting evidence.
+- Confidence and extraction warnings.
+
+Do not represent this score as the probability of hiring success.
+
+Do not use an arbitrary score threshold to automatically reject candidates.
+
+---
+
+### 7. MODEL EVALUATION
+
+Implement the evaluation metrics covered in the ML PDF.
+
+Include:
+
+- Confusion Matrix.
+- Accuracy.
+- Precision.
+- Recall.
+- F1 Score.
+- Specificity.
+- AUC-ROC.
+
+Use an independently labeled evaluation dataset.
+
+Define positive and negative relevance labels clearly.
+
+Use stratified train/test splits where appropriate.
+
+Display model evaluation charts in an ML performance section.
+
+Do not calculate classification accuracy using the candidate matching percentage.
+
+Keep ranking evaluation and classification evaluation separate.
+
+For candidate ranking, additionally evaluate suitable ranking metrics such as Precision@K, Recall@K and NDCG@K.
+
+---
+
+### 8. DATA STRUCTURES AND ALGORITHMS — PERFORMANCE ENGINE
+
+Use appropriate DSA concepts to make the platform efficient.
+
+Implement:
+
+**1. Hash Maps / Dictionaries**
+
+Use for:
+
+- Skill lookup.
+- Synonym mapping.
+- Candidate indexing.
+- Duplicate fingerprint lookup.
+- Fast metadata access.
+
+Target average O(1) lookup where applicable.
+
+**2. Sets**
+
+Use for:
+
+- Unique skills.
+- Duplicate detection.
+- Skill intersection.
+- Missing-skill identification.
+
+**3. Priority Queue / Max Heap**
+
+Use for efficiently retrieving the top-ranked candidates.
+
+Implement Top-K candidate retrieval rather than repeatedly sorting the entire dataset for every request.
+
+**4. Merge Sort / Efficient Sorting**
+
+Use efficient sorting for candidate ranking.
+
+Use built-in optimized sorting functions in production where appropriate.
+
+**5. Queue**
+
+Use FIFO task queues for background resume-processing jobs.
+
+**6. Producer-Consumer Pattern**
+
+Implement upload and processing workers independently.
+
+**7. Binary Search**
+
+Use binary search on appropriately sorted score indexes for range filtering.
+
+**8. Trie**
+
+Optionally implement prefix-based skill and candidate search.
+
+**9. Graph Algorithms**
+
+Represent skill relationships as a graph.
+
+Use BFS to explore related skills and identify skill families.
+
+Use weighted relationships to prevent unrelated skills from being treated as equivalent.
+
+**10. Caching**
+
+Cache:
+
+- Parsed job descriptions.
+- Skill dictionaries.
+- Job vectors.
+- Candidate screening results.
+- Frequently accessed ranking filters.
+
+Invalidate caches when screening criteria change.
+
+#### Complexity and performance
+
+Document time and space complexity for important operations.
+
+Optimize for:
+
+- Fast candidate lookup.
+- Efficient ranking.
+- Low memory consumption.
+- Parallel processing.
+- Minimal database queries.
+- Responsive filtering.
+
+Do not implement algorithms merely for display. They must have a meaningful function.
+
+---
+
+### 9. BACKEND ARCHITECTURE — 1,500 RESUME CAPACITY
+
+Design the backend for a maximum of 1,500 resumes per screening session.
+
+Use a modular architecture.
+
+Recommended backend:
+
+- Python.
+- FastAPI.
+- PostgreSQL.
+- Redis.
+- Celery or RQ.
+- Scikit-learn.
+- NumPy.
+- Pandas.
+
+#### Processing pipeline
+
+1. Recruiter creates a screening session.
+2. Backend validates the job description.
+3. Recruiter uploads files in manageable chunks.
+4. Backend validates format and size.
+5. Files are stored in secure object storage.
+6. File metadata is recorded in PostgreSQL.
+7. Duplicate detection is performed.
+8. Processing tasks enter Redis-backed queues.
+9. Workers extract resume text.
+10. NLP processing identifies candidate information.
+11. Feature engineering generates candidate vectors.
+12. The matching engine calculates scores.
+13. Results are stored in bulk.
+14. Candidate rankings are generated.
+15. Dashboard receives updated processing status.
+
+#### Backend performance requirements
+
+- Never process all 1,500 resumes in a single synchronous API request.
+- Use asynchronous processing.
+- Support multiple workers.
+- Use bounded concurrency.
+- Use batch database operations.
+- Use database indexes.
+- Use connection pooling.
+- Use sparse matrices.
+- Avoid repeatedly vectorizing the same job description.
+- Use pagination.
+- Implement retry mechanisms.
+- Implement processing timeouts.
+- Isolate failures so one damaged resume does not stop the entire batch.
+- Make tasks idempotent to prevent duplicate processing.
+- Provide job status and progress tracking.
+
+#### Suggested database tables
+
+1. users
+2. organizations
+3. job_descriptions
+4. screening_sessions
+5. uploaded_resumes
+6. candidate_profiles
+7. candidate_skills
+8. candidate_experience
+9. candidate_education
+10. candidate_projects
+11. candidate_scores
+12. candidate_evidence
+13. recruiter_feedback
+14. shortlist_records
+15. processing_tasks
+16. model_evaluations
+17. audit_logs
+
+Add suitable foreign keys, indexes, unique constraints and timestamps.
+
+Support multiple screening sessions without mixing their candidates or data.
+
+---
+
+### 10. RESUME PARSING AND ERROR HANDLING
+
+Use reliable document-processing libraries.
+
+PDF: PyMuPDF.
+
+DOCX: python-docx.
+
+Handle:
+
+- Multi-page resumes.
+- Different layouts.
+- Tables.
+- Multiple sections.
+- Unusual formatting.
+- Missing information.
+- Empty files.
+- Corrupted files.
+- Scanned PDFs.
+
+For scanned PDFs, optionally use OCR.
+
+Display an extraction confidence indicator.
+
+If extraction fails, show the file and the reason.
+
+Never fabricate missing information.
+
+Preserve the original uploaded resume for recruiter verification, subject to retention and access policies.
+
+---
+
+### 11. UNIQUE FEATURES — DIFFERENTIATION
+
+Implement the following features to distinguish TalentLens AI.
+
+**A. Explain My Rank**
+
+A recruiter can click a candidate's ranking and see exactly why the candidate received that position.
+
+**B. Skill Gap Intelligence**
+
+Display missing skills and distinguish mandatory gaps from preferred gaps.
+
+**C. Evidence Mapping**
+
+Show the resume text or section supporting every extracted qualification.
+
+**D. Hidden Talent Discovery**
+
+Identify candidates who may have relevant equivalent skills even without exact keyword matches.
+
+**E. Candidate Similarity Explorer**
+
+Show candidates with similar skill profiles.
+
+**F. Duplicate Resume Detection**
+
+Identify duplicate uploads using file hashes and normalized content fingerprints.
+
+**G. Resume Quality Alerts**
+
+Flag unreadable documents, incomplete extraction and ambiguous experience dates.
+
+**H. Recruiter-Controlled Weighting**
+
+Allow the recruiter to adjust the importance of skills, experience, education and other relevant criteria.
+
+**I. Fair Screening Mode**
+
+Hide names, photographs and other unnecessary identifying information during initial review.
+
+Exclude protected characteristics from ranking.
+
+**J. Screening Audit Trail**
+
+Record screening criteria, model version, score components and recruiter changes for transparency.
+
+**K. Bulk Comparison**
+
+Compare multiple candidates without opening every resume individually.
+
+**L. Smart Search**
+
+Allow natural-language searches such as:
+
+"Find candidates with Python, SQL, cloud experience and at least two years of relevant work."
+
+Translate the query into structured filters and clearly show the applied filters.
+
+---
+
+### 12. SECURITY AND PRIVACY
+
+Implement:
+
+- Secure authentication.
+- Role-based access control.
+- Password hashing.
+- Secure file access.
+- File type and size validation.
+- Protection against malicious uploads.
+- Rate limiting.
+- Input validation.
+- API authentication.
+- Database access controls.
+- Encryption in transit.
+- Secure secrets management.
+- Audit logs.
+- Configurable resume retention and deletion.
+- Protection against unauthorized candidate data access.
+
+Do not expose candidate resumes through public URLs.
+
+Do not use candidate data for external model training without explicit authorization.
+
+---
+
+### 13. API DESIGN
+
+Create REST API endpoints.
+
+Suggested endpoints:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+POST /api/jobs
+
+GET /api/jobs
+
+POST /api/screenings
+
+POST /api/screenings/{id}/upload
+
+GET /api/screenings/{id}/status
+
+GET /api/screenings/{id}/results
+
+GET /api/candidates/{id}
+
+GET /api/candidates/{id}/evidence
+
+GET /api/screenings/{id}/compare
+
+POST /api/candidates/{id}/shortlist
+
+POST /api/candidates/{id}/feedback
+
+GET /api/screenings/{id}/export
+
+GET /api/analytics/dashboard
+
+Implement appropriate request validation, response schemas, pagination, authorization and error handling.
+
+---
+
+### 14. FRONTEND PERFORMANCE
+
+The website must remain responsive during large screening operations.
+
+Implement:
+
+- Lazy loading.
+- Debounced search.
+- Virtualized candidate tables.
+- Server-side pagination.
+- Optimistic updates where safe.
+- Skeleton loading.
+- Error boundaries.
+- Cached API responses.
+- Efficient state management.
+- Background status updates.
+
+Do not block the main UI thread with large file processing or expensive calculations.
+
+---
+
+### 15. TESTING AND ACCEPTANCE CRITERIA
+
+Test the entire system.
+
+Functional tests:
+
+- Upload one resume.
+- Upload multiple resumes.
+- Upload 1,500 resumes.
+- Upload invalid documents.
+- Upload duplicate documents.
+- Parse multi-page PDFs.
+- Parse DOCX files.
+- Extract candidate information.
+- Compare candidates against job requirements.
+- Generate matching scores.
+- Rank candidates.
+- Filter and search.
+- Shortlist candidates.
+- Export results.
+- Resume a screening session after navigating away.
+
+Performance tests:
+
+- 100 resumes.
+- 500 resumes.
+- 1,000 resumes.
+- 1,500 resumes.
+
+Measure:
+
+- Upload throughput.
+- Average parsing time.
+- Processing throughput.
+- Total screening duration.
+- Memory consumption.
+- CPU consumption.
+- Database performance.
+- API response times.
+
+Do not promise a fixed processing time before benchmarking against actual infrastructure and document complexity.
+
+---
+
+### 16. DEVELOPMENT AND IMPLEMENTATION RULES
+
+This must be a functional full-stack application, not a static design prototype.
+
+Do not:
+
+- Use hardcoded candidate results.
+- Use fake matching scores.
+- Display fake ML accuracy.
+- Create buttons that do nothing.
+- Simulate successful backend operations.
+- Store all candidate information only in frontend state.
+- Pretend that an untrained ML model is trained.
+- Claim support for 1,500 resumes without implementing and testing the processing architecture.
+
+Build real backend APIs and connect every functional interface to them.
+
+Use realistic demo data only in a clearly labeled demo mode.
+
+Keep frontend and backend code modular and maintainable.
+
+Provide:
+
+- Complete project structure.
+- Backend source code.
+- Frontend source code.
+- ML processing modules.
+- DSA utility modules.
+- Database schema and migrations.
+- API documentation.
+- requirements.txt.
+- package.json.
+- .env.example.
+- Docker configuration.
+- Setup instructions.
+- Deployment instructions.
+- Testing instructions.
+
+---
+
+### 17. IMPLEMENTATION PRIORITIES
+
+Develop the application in the following order.
+
+PHASE 1 — Foundation:
+- Project structure.
+- Authentication.
+- Database.
+- Landing page.
+- Dashboard.
+- Job description management.
+
+PHASE 2 — Resume Processing:
+- Bulk upload.
+- PDF/DOCX extraction.
+- Background queues.
+- Processing status.
+- Error handling.
+- Duplicate detection.
+
+PHASE 3 — NLP:
+- Text preprocessing.
+- TF-IDF.
+- Cosine similarity.
+- Skill extraction.
+- Synonym mapping.
+- Structured feature engineering.
+
+PHASE 4 — Machine Learning:
+- Logistic Regression.
+- Decision Tree.
+- Random Forest.
+- SVM.
+- KNN.
+- K-Means.
+- PCA.
+- Model evaluation.
+- Optional ensemble model.
+
+PHASE 5 — Ranking and Intelligence:
+- Matching score.
+- Top-K ranking.
+- Candidate evidence.
+- Candidate comparison.
+- Shortlisting.
+- Smart search.
+
+PHASE 6 — Advanced Features:
+- Analytics.
+- Reports.
+- Recruiter feedback.
+- Audit logs.
+- Fair screening.
+- Semantic matching.
+
+PHASE 7 — Performance and Deployment:
+- 1,500-resume load testing.
+- Optimization.
+- Security testing.
+- Docker.
+- Production deployment.
+
+---
+
+### 18. FINAL EXPECTED RESULT
+
+Deliver a complete application called TALENTLENS AI.
+
+The final application must have:
+
+1. A visually unique professional interface.
+2. A fully functional recruiter dashboard.
+3. Job description analysis.
+4. Bulk upload for up to 1,500 resumes.
+5. Automated resume parsing.
+6. NLP-based skill extraction.
+7. ML-based relevance assessment where trained data is available.
+8. Explainable matching scores.
+9. Candidate ranking.
+10. Candidate evidence mapping.
+11. Candidate comparison.
+12. Skill-gap analysis.
+13. Recruiter-controlled shortlisting.
+14. Analytics and downloadable reports.
+15. A scalable asynchronous backend.
+16. Efficient DSA-based operations.
+17. Secure data handling.
+
+The final experience should feel like a polished enterprise recruitment product while remaining extremely simple for a first-time recruiter.
+
+**Most important design principle:**
+
+A recruiter should be able to create a job, upload 1,500 resumes, understand the processing status, identify the strongest potential candidates and understand why they were ranked highly without needing technical knowledge.
+
+Build TalentLens AI as an intelligent recruitment assistant, not an automatic hiring decision-maker.
+
+Start by creating the complete project architecture and functional foundation. Then implement each phase systematically. Do not stop at mockups or placeholder screens. Prioritize a working end-to-end screening workflow before adding advanced features.

@@ -1,0 +1,6 @@
+{
+  "name": "TalentLens AI",
+  "description": "Explainable AI-powered resume screening and talent intelligence platform for batch processing up to 1,500 resumes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
